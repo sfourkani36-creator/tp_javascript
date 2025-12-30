@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord E-Wallet</title>
+  <link rel="stylesheet" href="/src/css/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="/assets/e-Wallet6.gif" alt="Logo E-Wallet">
+      <h2>E-Wallet</h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="active"><a href="#">Tableau de bord</a></li>
+      <li><a href="transaction.html">Transactions</a></li>
+      <li><a href="#">Envoyer</a></li>
+      <li><a href="#">Profil</a></li>
+      <li><a id="logout" onclick="">Se déconnecter</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1 id="welcome_message"> </h1>
+      <span id="date" class="topbar-date"> </span>
+    </header>
+
+    <section class="dashboard-cards">
+      <div class="card balance-card">
+        <h3>Solde total</h3>
+        <h1 id="balance"> </h1>
+  <div class="card-actions">
+    <button id="transferer">
+      <img src="/assets/ewallericon.jpeg" alt="Transférer">
+      Transférer
+    </button>
+
+    <button id="recharger">
+      <img src="/assets/trans.png" alt="Recharger">
+      Recharger
+    </button>
+
+    <button id="payer">
+      <img src="/assets/payer.png" alt="Payer">
+      Payer
+    </button>
+  </div>
+      </div>
+
+      <div class="card stats-card">
+        <h3>Transactions récentes</h3>
+
+        <table id ="transactions" class="transactions-table">
+          <select id="choix">
+            <option value="Toutes">Toutes </option>
+            <option value="entrés">Entrées</option>
+            <option value="sorties">Sorties</option>
+          </select>
+          <thead>
+        <tr>
+         <th>Date</th>
+         <th>Description</th>
+         <th>Type</th>
+         <th>Montant</th>
+      </tr>
+     </thead>
+      <tbody id="recents">
+  </tbody>
+        </table>
+      </div>
+    </section>
+    
+    <section class="action-section" id="transferersection" >
+      <h3>Virement</h3>
+      Nom : <input type="text" id="name">
+      Numero de compte : <input type="text" id="numcompte">
+      Montant: <input type="number" id="Montant">
+      <button id="valide"  value="Valider">Valider</button>
+    </section>
+
+    <section class="action-section" id="rechargersection" >
+      <h3>Recharger le compte</h3>
+      Montant: <input type="number" id="montantRecharge">
+      <button id="valideRecharge">Valider</button>
+    </section>
+
+    <section class="action-section" id="payersection" >
+      <h3>Payer une facture</h3>
+      Code Facture : <input type="text" id="codeFacture">
+      Montant: <input type="number" id="montantFacture">
+      <button id="validePayer">Payer</button>
+    </section>
+  </main>
+  <script type="module" src="/src/controller/dashboard.js"> </script>
+</body>
+</html>
